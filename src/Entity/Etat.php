@@ -18,9 +18,6 @@ class Etat
     #[ORM\Column(length: 255)]
     private ?string $nom = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $no = null;
-
     /**
      * @var Collection<int, Ticket>
      */
@@ -49,18 +46,6 @@ class Etat
         return $this;
     }
 
-    public function getNo(): ?string
-    {
-        return $this->no;
-    }
-
-    public function setNo(string $no): static
-    {
-        $this->no = $no;
-
-        return $this;
-    }
-
     /**
      * @return Collection<int, Ticket>
      */
@@ -82,7 +67,6 @@ class Etat
     public function removeTicket(Ticket $ticket): static
     {
         if ($this->tickets->removeElement($ticket)) {
-            // set the owning side to null (unless already changed)
             if ($ticket->getEtat() === $this) {
                 $ticket->setEtat(null);
             }
